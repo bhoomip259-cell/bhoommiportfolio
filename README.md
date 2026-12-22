@@ -2,6 +2,10 @@
 
 Computer Science graduate from Montclair State University (May 2026), pursuing entry-level software engineering roles. My interests include backend development, database-driven applications, software testing, and building practical solutions.
 
+## Featured project
+
+**[HydraShop 2.0](hydrashop/)** — an AI-assisted independent full-stack e-commerce portfolio demo inspired by my college project. Responsive storefront, JavaScript API, SQLite/D1 data model, authenticated records, transactional inventory and checkout, and 11 automated tests. Fictional products and simulated orders only.
+
 ## Selected academic projects
 
 | Project | Focus | My contribution |

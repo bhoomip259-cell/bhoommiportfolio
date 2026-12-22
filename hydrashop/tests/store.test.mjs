@@ -1,0 +1,6 @@
+import test from'node:test';import assert from'node:assert/strict';import {initialProducts,total,changeQuantity,placeOrder,filterProducts}from'../public/store.mjs';
+test('cart caps quantity at available stock and removes zero',()=>{let cart=changeQuantity({},initialProducts,'mug',20);assert.equal(cart.mug,12);cart=changeQuantity(cart,initialProducts,'mug',-12);assert.deepEqual(cart,{})});
+test('subtotal uses prices in integer cents',()=>assert.equal(total({mug:2,tote:1},initialProducts),6000));
+test('checkout decrements stock and records correct order',()=>{const r=placeOrder({mug:2},initialProducts);assert.equal(r.products[0].stock,10);assert.equal(r.order.total,3600);assert.equal(r.order.items[0].quantity,2);assert.equal(initialProducts[0].stock,12)});
+test('checkout rejects empty bag or invalid stock',()=>{assert.throws(()=>placeOrder({},initialProducts));assert.throws(()=>placeOrder({mug:13},initialProducts));assert.throws(()=>placeOrder({mug:-1},initialProducts))});
+test('search/category and price sorting',()=>{assert.equal(filterProducts(initialProducts,'ceramic','All','featured')[0].id,'mug');assert.deepEqual(filterProducts(initialProducts,'','Home','high').map(p=>p.id),['vase','mug'])});
